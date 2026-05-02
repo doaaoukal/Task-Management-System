@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.MainAppController"
+      spacing="10"
+      style="-fx-padding:15; -fx-background-color:#eef1f5;">
+
+    <!-- TOP -->
+    <MenuBar>
+        <Menu text="File">
+            <MenuItem text="Exit" onAction="#exitApp"/>
+        </Menu>
+        <Menu text="Help">
+            <MenuItem text="About" onAction="#showAbout"/>
+        </Menu>
+    </MenuBar>
+
+    <Label text="Task Management System"
+           style="-fx-font-size:22; -fx-font-weight:bold;"/>
+
+    <!-- STATS CARDS -->
+    <HBox spacing="15">
+        <VBox style="-fx-background-color:white; -fx-padding:15; -fx-background-radius:10;">
+            <Label text="Total Tasks"/>
+            <Label fx:id="totalLabel" style="-fx-font-size:18;"/>
+        </VBox>
+
+        <VBox style="-fx-background-color:#d4edda; -fx-padding:15; -fx-background-radius:10;">
+            <Label text="Open"/>
+            <Label fx:id="openLabel" style="-fx-font-size:18;"/>
+        </VBox>
+
+        <VBox style="-fx-background-color:#f8d7da; -fx-padding:15; -fx-background-radius:10;">
+            <Label text="Closed"/>
+            <Label fx:id="closedLabel" style="-fx-font-size:18;"/>
+        </VBox>
+    </HBox>
+
+    <!-- TABLE -->
+    <TableView fx:id="taskTable">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTitle" text="Title" prefWidth="150"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+            <TableColumn fx:id="colUser" text="Added By" prefWidth="120"/>
+            <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <!-- ADD TASK -->
+    <HBox spacing="10">
+
+        <TextField fx:id="titleField" promptText="Title"/>
+        <ComboBox fx:id="statusBox" promptText="Status"/>
+        <TextField fx:id="addedByField" promptText="Added By"/>
+        <DatePicker fx:id="datePicker"/>
+
+        <Button text="Add" onAction="#addTask"
+                style="-fx-background-color:#007bff; -fx-text-fill:white;"/>
+    </HBox>
+
+    <!-- ANALYSIS -->
+    <HBox spacing="10">
+
+        <Button text="Top User" onAction="#showTopUser"/>
+        <Button text="Earliest 4" onAction="#showEarliest"/>
+        <Button text="Filter A" onAction="#filterTasks"/>
+
+        <TextField fx:id="userSearchField" promptText="User"/>
+        <Button text="Count" onAction="#countUserTasks"/>
+    </HBox>
+
+</VBox>
